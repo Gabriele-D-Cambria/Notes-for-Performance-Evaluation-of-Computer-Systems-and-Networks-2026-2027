@@ -84,7 +84,7 @@ length of the simulation depends yet again on the system we are modeling.
 
 For example, suppose we simulate a link with a given error model, and we want
 to estimate the packet loss probability, knowing, from some a-priori knowledge,
-that we ought to expect it to be `\sim O(10^{-4})`.
+that we ought to expect it to be $\sim O(10^{-4})$.
 
 This knowledge, tells us that we need to simulate the transmission of **_more_
 than $10^4$ packets** in order to obtain statistically meaningful results.
@@ -156,7 +156,7 @@ of the phenomenon we are investigating.
 What we can do is perform something similar to what we did for the warm-up period,
 called **independent replications**:
 
-1. Run $N$ replicas of the same simulation scenatio with _independent conditions_
+1. Run $N$ replicas of the same simulation scenario with _independent conditions_
    (i.e., independent RNG seeds)
 1. Discard the $N$ initial transients.
 1. Calculate the average of the output for each replica

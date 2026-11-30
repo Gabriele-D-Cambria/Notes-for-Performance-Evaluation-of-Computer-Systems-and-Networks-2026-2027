@@ -353,7 +353,8 @@ It is clear that both systems have the **same CTCM**, hence they will gave the
 <img class="" src="./images/qt/mmc-vs-mm1.png"
       alt="M/M/C vs M/M/1 with load-dependent service rate">
 
-Since they do, it will be $E\left[N^{(a)}\right] = E\left[N^{(b)}\right]$. By Little's Law,
+Since they do, it will be $E\left[N^{(a)}\right] = E\left[N^{(b)}\right]$. By
+Little's Law,
 since $\overline{\lambda^{(a)}} = \gamma^{(a)} = \gamma^{(b)} =
 \overline{\lambda^{(b)}}$, also $E\left[R^{(a)}\right] = E\left[R^{(b)}\right]$.
 

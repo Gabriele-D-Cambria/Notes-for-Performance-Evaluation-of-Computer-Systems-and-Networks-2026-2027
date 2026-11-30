@@ -15,7 +15,9 @@ title: Queuing Theory - Finite Population and Bulk Arrival Systems
     - [4.1.2. Constant Batch Multiple Arrivals](#412-constant-batch-multiple-arrivals)
 - [5. Non Exponential Service Time](#5-non-exponential-service-time)
   - [5.1. Steady State Probabilities](#51-steady-state-probabilities)
-  <!--toc:end-->
+  - [5.2. Infinite Servers with General Service Time](#52-infinite-servers-with-general-service-time)
+    - [5.2.1. Exercixe: N-stage](#521-exercixe-n-stage)
+    <!--toc:end-->
 
 # 2. Queuing Theory
 
@@ -560,3 +562,83 @@ Instead, with the second method, we can model the general service-time
 distribution using **compositions of exponential distributions**, allowing
 us to write a more complex CTMC and solve it with _numerical techniques_,
 such as \*\*Neut's matrix-analytic method.
+
+## 5.2. Infinite Servers with General Service Time
+
+Another interesting result is the one for the **M/G/$\infty$** system, i.e., a
+system with **exponential inter-arrival times**, **general service times** and
+an **infinite number of servers**.
+
+For this system, the **steady state probabilities** are **_exactly the same as the
+M/M/$\infty$ system_**, i.e., a **Poisson distribution** with mean
+$\rho = \frac{\lambda}{\mu}$.
+
+This happens because, with an infinite number of servers, there is **no queueing**,
+meaning that the type of service time distribution does not matter, since each job
+will be served immediately.
+
+We call this property **_insensitivity_**, since the steady-state probabilities
+are independent of the service time distribution.
+
+### 5.2.1. Exercixe: N-stage
+
+A **M/$E_n$/1** system is an **Erlang distribution** with $n$ stages, as shown
+on the right: a service distribution for which the service time is the sum of
+$n$ IID exponential, each with a rate $n \cdot \mu$.
+
+This means that the _Mean Service Time_ is:
+
+$$
+E[t_s] = \frac{n}{n \cdot \mu} = \frac{1}{\mu}
+$$
+
+The system can also be modeled by a server that is constituted by $n$ serving
+stages, such that \*\*only one job may be in service at any time.
+
+<img class="" src="./images/qt/m-en-1.png"
+      alt="M/E_n/1 System">
+
+Assume that we count the number of **residual stages to be traversed** in order
+to clear the backlog.
+
+In a possible trajectory, a job leaving a service stage would count as a _unitary
+downward transition_, which happens with _exponential distribution_.
+On the other hand, an arrival, also _distributed exponentially_, will count as an
+**upward step of $n$ stages**, increasing by $n$ the total number of service
+stages that need to be traversed.
+
+Therefore, we would obtain a CTMC which is **the same as the one of a _constant-batch
+bulk-arrival system_**, with $n$ being the _batch length_, and the left-bound arcs
+have a rate of $n \cdot \mu$.
+
+<figure class="">
+<img class="100" src="./images/qt/m-en-1-ctmc.png"
+      alt="M/E_n/1 System CTMC">
+<figcaption>
+
+Once more, the number in the circles _is not the number of jobs in the system_,
+but the total number of stages that must be traversed in order to clear the backlog.
+
+</figcaption>
+</figure>
+
+For this system, we already know how to calculate the PGF:
+
+$$
+\mathbf{P}(z) = \frac{n \cdot \mu \cdot (1 - \rho) \cdot (1 - z)}
+{n \cdot \mu \cdot (1-z) - \lambda \cdot z \cdot \left(1 - z^n\right)}
+= \frac{1 - \rho}{1 - \frac{\rho}{n} \cdot \displaystyle\sum_{i=1}^{n} z^i}
+$$
+
+Where $\rho = \frac{n\cdot \lambda}{n \cdot \mu} = \frac{\lambda}{\mu} < 1$.
+
+Calling $S$ the number of stages, we can compute the _Mean Number of Stages in
+the System_ as:
+
+$$
+E[S] = \frac{\rho \cdot (n+1)}{2 \cdot (1 - \rho)}
+$$
+
+If we need to compute SS probabilities for the number of stages (call it $\pi_j$),
+we could either _anti-transform the PGF_ or _compute the first $k$
+probabilities by differentiating the PGF_.
