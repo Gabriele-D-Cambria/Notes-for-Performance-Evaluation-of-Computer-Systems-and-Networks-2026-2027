@@ -14,6 +14,12 @@ title: Queuing Networks
     - [2.3.1. QN with Feedback Loops](#231-qn-with-feedback-loops)
   - [2.4. General Result for Open QNs](#24-general-result-for-open-qns)
     - [2.4.1. Example: Several MM1 SCs](#241-example-several-mm1-scs)
+  - [2.5. Closed Queueing Networks](#25-closed-queueing-networks)
+    - [2.5.1. Gordon and Newell's Theorem](#251-gordon-and-newells-theorem)
+    - [2.5.2. Example: Two M/M/1 SCs](#252-example-two-mm1-scs)
+    - [2.5.3. Buzen's Convolution Algorithm](#253-buzens-convolution-algorithm)
+    - [2.5.4. Performance Indexes](#254-performance-indexes)
+    - [2.5.5. Example: CJN with 5 SCs and 8 jobs](#255-example-cjn-with-5-scs-and-8-jobs)
     <!--toc:end-->
 
 # 2. Queuing Networks
@@ -460,7 +466,7 @@ To sum the four hypothesis that define a **Open Jackson's Network (OJN)**:
 
 This kind of networks **admit a product form** as per the following theorem:
 
-> In a OJN, under the four hypothesis aboce, if
+> In a OJN, under the four hypothesis above, if
 > $\rho_i = \frac{\lambda_i} {C_i \cdot \mu_i}\; \forall i$, then it is:
 >
 > $$
@@ -531,10 +537,30 @@ $$
 E[R] = \frac{E[N]}{\sum\gamma} \neq \sum_{i=1}{m+1} E[R_i]
 $$
 
-The latter inequality is trivial to explain, since the sum would consider our
-job to **go exactly once through each SC**, which is **_completely untrue_**, since
-with feedback loops it might pass through an SC more than once and/or not pass
-at all through others if probabilistic splitting might happen.
+The latter inequality is trivial to explain. Were this equality true,
+the sum would consider our job to **go exactly once through each SC**.
+However, this statement is **_completely untrue_**: since there are one or more
+feedback loops, a single job might pass through an SC more than once and/or not
+pass at all through others, due to the probabilistic splitting.
+
+For this reason, we introduce the **Mean Residence Time** at $SC_i$ as:
+
+$$
+E[T_i] = E[R_i] \cdot E[V_i]
+$$
+
+Where $E[V_i]$ is the **Mean Number of Visits** to $SC_i$ by a job, which can be
+computed from the new definition of the _Mean Response Time_:
+
+$$
+\begin{align*}
+  E[R] &= \frac{E[N]}{\gamma_{tot}}
+    = \frac{\displaystyle\sum_{i=1}^{M} E[N_i]}{\gamma_{tot}} \\
+    &= \displaystyle\sum_{i=1}^{M} \frac{E[N_i]}{\lambda_i} \cdot
+\frac{\lambda_i}{\gamma_{tot}} \\
+    &= \sum_{i=1}^{M} E[R_i] \cdot E[V_i] = \sum_{i=1}^{M} E[T_i]
+\end{align*}
+$$
 
 ### 2.4.1. Example: Several MM1 SCs
 
@@ -602,4 +628,579 @@ $$
 = \displaystyle\sum_{i=1}^{m+1} (E[N_i] - \rho_i) = \displaystyle\sum_{i=1}^{m+1}
 \frac{\rho_i^2}{1 - \rho_i}
 \end{align*}
+$$
+
+We can also compute the OJN's response time and the individual residence times,
+knowing that:
+
+$$
+\lambda_i = \begin{cases}
+  \gamma \cdot \frac{\pi_i}{\pi_0} & 1 \le i \le m \\
+  \frac{\gamma}{\pi_0} & i = m + 1
+\end{cases}
+\qquad \qquad
+\rho_i = \begin{cases}
+  \frac{\gamma}{\mu_i} \cdot \frac{\pi_i}{\pi_0} & 1 \le i \le m \\
+  \frac{\gamma}{\mu_{i} \cdot \pi_0} & i = m + 1
+\end{cases}
+$$
+
+Thus, the calculation are straightforward:
+
+$$
+E[N_i] = \frac{\rho_i}{1 - \rho_i} = \begin{cases}
+  \frac{\gamma \cdot \pi_i }{\mu_i \cdot \pi_0 - \gamma \cdot \pi_i} & 1 \le i
+\le m \\
+  \frac{\gamma}{\mu_{i} \pi_0 - \gamma} & i = m + 1
+\end{cases}
+$$
+
+Through Little's Law, we can compute the residence times:
+
+$$
+E[R] = \frac{E[N]}{\gamma_{tot}} = \frac{1}{\gamma} \cdot
+  \left[\left(\displaystyle\sum_{i=1}^{m} \frac{\gamma \cdot \pi_i }{\mu_i
+\cdot \pi_0 - \gamma \cdot \pi_i} \right) + \frac{\gamma}{\mu_{i} \pi_0 - \gamma}\right]
+  = \left(\displaystyle\sum_{i=1}^{m} \frac{\pi_i }{\mu_i
+\cdot \pi_0 - \gamma \cdot \pi_i} \right) + \frac{1}{\mu_{i} \pi_0 - \gamma}
+$$
+
+We can obtain this same result by computing the mean number of visits and
+their mean residence times:
+
+$$
+E[V_i] = \frac{\lambda_i}{\gamma} = \begin{cases}
+  \frac{\pi_i}{\pi_0} & 1 \le i \le m \\
+  \frac{1}{\pi_0} & i = m + 1
+\end{cases}
+\qquad \qquad
+E[R_i] = \frac{1}{\lambda_i} \cdot \frac{\rho_i}{1 - \rho_i} = \begin{cases}
+  \frac{1}{\mu_i - \gamma \cdot \frac{\pi_i}{\pi_0}} & 1 \le i \le m \\
+  \frac{1}{\mu_{i} - \frac{\gamma}{\pi_0}} & i = m + 1
+\end{cases}
+$$
+
+Hence:
+
+$$
+E[T_i] = E[V_i] \cdot E[R_i] = \begin{cases}
+  \frac{\pi_i}{\mu_i \cdot \pi_0 - \gamma \cdot \pi_i} & 1 \le i \le m \\
+  \frac{1}{\mu_i \cdot \mu_0 - \gamma} & i = m+1
+\end{cases}
+$$
+
+## 2.5. Closed Queueing Networks
+
+**Closed Jackson's Networks** are characterized by the fact than there are **no
+external arrivals/departures**, meaning that the _number of jobs in the
+network a constant_ $K$, given as an input parameter.
+
+Everything else stays the same as the open case.
+
+Since the number of jobs is fixed, the **state space $\varepsilon$ is finite**.
+The fact that it is finite, it does not mean it is small, in fact we can
+compute its cardinality as follows:
+
+$$
+\vert \varepsilon \vert = \binom{K + M - 1}{M - 1}
+$$
+
+Where $M$ is the number of SCs in the network, and $K$ is the number of jobs.
+
+We can explain this formula by thinking that our model is the same as thinking
+of inserting $M - 1$ "dividers" in a line of $K + M - 1$ elements, i.e. all the
+possible ways to separate $K$ items into $M$ subsets.
+
+Since CJNs are a variations of OJNs, we may attempt to use the same solution
+procedure, keeping in mind that now $\gamma_i = 0$ and $\pi_{i,0} = 0$
+$\forall i$.
+
+However, we notice immediately that the result is an **homogeneous system**:
+
+$$
+\mathbf{\underline{\lambda}} = \mathbf{\Pi}^T \cdot \mathbf{\underline{\lambda}}
+$$
+
+Hence, it admits:
+
+- No solution (except the null one), if the routing matrix
+  $\mathbf{\underbar{I}} - \mathbf{\underline{\Pi}}^T$ has full rank
+- Infinite solutions otherwise.
+
+Luckily, we are in the second case, since $\pi_{i,0} = 0$ and
+$\sum_{j=1}^{M} \pi_{i,j} = 1$ $\forall i$, which leaves us with **infinite solutions\***.
+
+In particular, given a solution:
+
+$$
+\mathbf{\underline{e}} = \begin{bmatrix}
+  e_1 \\
+  e_2 \\
+  \vdots \\
+  e_M
+\end{bmatrix}
+$$
+
+Then $k \cdot \mathbf{\underline{e}}$ is also a solution for any $k \in \R$, meaning
+that we can only obtain solutions which depend on a **multiplying constant**.
+
+Hence, all we need to do is to _get rid of it_.
+
+### 2.5.1. Gordon and Newell's Theorem
+
+In a CJN, take **any solution** to the system:
+
+$$
+\mathbf{\underline{\lambda}} = \mathbf{\Pi}^T \cdot \mathbf{\underline{\lambda}}
+$$
+
+And call it:
+
+$$
+\mathbf{\underline{e}} = \begin{bmatrix}
+  e_1 \\
+  e_2 \\
+  \vdots \\
+  e_M
+\end{bmatrix}
+$$
+
+Call $\rho_i = \frac{e_i}{\mu_i}$, then:
+
+$$
+p_{\underline{n}} = p(n_1, \ldots, n_M) = \frac{1}{G(M, K)} \cdot
+\prod_{i=1}^{M} f_i(n_i)
+$$
+
+Where:
+
+$$
+f_i(n_i) = \begin{cases}
+  \frac{(C_i \cdot \rho_i)^{n_i}}{n_i!} & n_i \le C_i \\
+  \frac{C_i^{C_i} \cdot \rho_i^{n_i}}{C_i!} & n_i \geq C_i
+\end{cases}
+$$
+
+And $G(M,K)$ is a _normalizing constant_ such that:
+
+$$
+\sum_{\underline{n} \in E} p_{\underline{n}} = 1
+\qquad \Leftrightarrow
+\qquad G(M, K) = \sum_{\underline{n} \in \varepsilon} \left(\prod_{i=1}^{M} f_i(n_i)\right)
+$$
+
+Of course, if a SC is an M/M/1, then $f_i(n_i) = \rho_i^{n_i}$.
+
+Note that the expressions $f_i(n_i)$ are **almost** the SS probabilities of an
+M/M/C system, but they are **not normalized** (multiplying factor $p_i(0)$).
+This happens before the normalization has been delegated to the **normalizing
+constant** $G(M, K)$.
+
+> [!WARNING]
+> The fact that we can compute this constant by summing the product of the
+> $f_i(n_i)$ over all the states $\underline{n} \in \varepsilon$ does not
+> imply that it is the most efficient way to compute it.
+>
+> Even if we tried pushing though all the calculations, we could still incur
+> the risk of **numerical instability**.
+
+Luckily, there is an **efficient algorithm to compute $G(M, K)$**.
+
+### 2.5.2. Example: Two M/M/1 SCs
+
+<div class="grid2">
+<div class="">
+
+To explain it, suppose we have a system like the one on the right, with $M = 2$
+M/M/1 SCs.
+
+The routing matrix is trivial:
+
+$$
+\mathbf{\Pi} = \begin{bmatrix}
+  0 & 1 \\
+  1 & 0
+\end{bmatrix}
+$$
+
+Hence the solutions are immediate as:
+
+$$
+\mathbf{\underline{e}} = \begin{bmatrix}
+  e_1 \\
+  e_2
+\end{bmatrix} = e \cdot \begin{bmatrix}
+  1 \\
+  1
+\end{bmatrix}
+$$
+
+</div>
+<div class="">
+<img class="80" src="./images/qn/two-mm1-sc-example.png"
+      alt="Two M/M/1 SCs Example"/>
+</div>
+</div>
+
+The fact that we can choose **any** value for $e$ and still have a solution
+means that we can choose it to be **convenient** for our calculations.
+
+In particular, we can choose $e = \mu_1$ (or with $e = \mu_2$), which gives us:
+
+$$
+\underline{\rho} = \begin{bmatrix}
+  \frac{\mu_1}{\mu_1} \\
+  \frac{\mu_1}{\mu_2}
+\end{bmatrix} = \begin{bmatrix}
+  1 \\
+  \frac{\mu_1}{\mu_2}
+\end{bmatrix}
+$$
+
+By GN's theorem, we get:
+
+$$
+p(n_1, n_2) = \frac{1}{G(2, K)} \cdot 1^{n_1} \cdot \left(\frac{\mu_1}{\mu_2}\right)^{n_2}
+$$
+
+Remembering that $n_1 + n_2 = K$, we can write $n_1 = K - n_2 = K - n$
+with $n_2 = n$, and thus:
+
+$$
+p(K,n, n) = \frac{1}{G(2, K)} \cdot \left(\frac{\mu_1}{\mu_2}\right)^{n}
+$$
+
+In this case, it is quite easy to compute $G(M, K)$ from the formula, since
+we are dealing with a relatively small cardinality of the state space, and we
+can write:
+
+$$
+\begin{align*}
+  G(2, K) &= \displaystyle\sum_{\underline{n} \in \varepsilon}
+\left(\displaystyle\prod_{i=1}^{2} f_i(n_i)\right) \\
+  &= \displaystyle\sum_{n=0}^{K} \left(\frac{\mu_1}{\mu_2}\right)^{n} \\
+  &= \frac{1 - \left(\frac{\mu_1}{\mu_2}\right)^{K+1}}{1 - \frac{\mu_1}{\mu_2}}
+&& \mu_1 \ne \mu_2
+\end{align*}
+$$
+
+Thus, the resulting SS probabilities are:
+
+$$
+p(K - n, n) = \frac{1 - \frac{\mu_1}{\mu_2}}{1 -
+\left(\frac{\mu_1}{\mu_2}\right)^{K+1}} \cdot \left(\frac{\mu_1}{\mu_2}\right)^{n}
+$$
+
+This is intuitively clear:
+
+- $\mu_1 > \mu_2$ ($SC_1$ is **faster** than $SC_2$): it is more likely to find
+  many jobs at $SC_2$ (i.e., $p(K- n, n)$ should _increase_ with $n$).
+- $\mu_1 < \mu_2$ ($SC_1$ is **slower** than $SC_2$): it is more likely to find
+  few jobs at $SC_2$ (i.e., $p(K- n, n)$ should _decrease_ with $n$).
+- $\mu_1 = \mu_2$ ($SC_1$ is **the same as** $SC_2$): it is $G(2, K) = K + 1$,
+  meaning _each state is equally likely_.
+
+### 2.5.3. Buzen's Convolution Algorithm
+
+This algorithm allows us to compute $G(M, K)$ for **M/M/C** systems efficiently,
+however we will see the _simplified version_ for **M/M/1** systems.
+
+It allows to be completed in $O(M \cdot K)$ steps, and can be computed by hand or,
+even better, using Excel.
+
+For a CJN of M/M/1 SCs, the algorithm starts from the definition of $G(M, K)$:
+
+$$
+G(M, K) = \sum_{\underline{n} \in \varepsilon} \prod_{i=1}^{M} f_i(n_i)
+$$
+
+And starts setting apart all the vectors in $\varepsilon$ whose last component
+is $n_M = 0$, and those whose is not.
+
+$$
+G(M, K) =
+\sum_{\substack{\underline{n} \in \varepsilon \\ n_M = 0}} \prod_{i=1}^{M}
+f_i(n_i) +
+\sum_{\substack{\underline{n} \in \varepsilon \\ n_M > 0}} \prod_{i=1}^{M} f_i(n_i)
+= \sum_{\substack{\underline{n} \in \varepsilon \\ n_M = 0}} \prod_{i=1}^{M - 1}
+\rho_i^{n_i} +
+\sum_{\substack{\underline{n} \in \varepsilon \\ n_M \ge 1 }} \prod_{i=1}^{M} \rho_i^{n_i}
+$$
+
+We can rewrite the last term in the product of the second addendum as
+$\rho_M^{n_M} = \rho_M \cdot \rho_M^{\hat{n_M}}$ with $\hat{n_M} \ge 0$:
+
+$$
+G(M, K) =
+\sum_{\substack{\underline{n} \in \varepsilon \\ n_M = 0}} \prod_{i=1}^{M - 1}
+\rho_i^{n_i} +
+\rho_M \cdot \sum_{\substack{\underline{n} \in \varepsilon \\ \hat{n_M} \ge 0
+}} \left( \prod_{i=1}^{M - 1} \rho_i^{n_i} \cdot \rho_M^{\hat{n_M}} \right)
+$$
+
+We can observe that:
+
+- The first addendum is the **normalizing constant** of a CJN with $K$ jobs and
+  $M - 1$ SCs, thus $G(M-1, K)$
+- The second addendum is the **normalizing constant** of a CJN with $K - 1$ jobs
+  and $M$ SCs, multiplied by $\rho_M$, thus $\rho_M \cdot G(M, K - 1)$
+
+This means that we can express $G(M, K)$ as a **recursion**:
+
+$$
+G(M, K) = G(M - 1, K) + \rho_M \cdot G(M, K - 1)
+$$
+
+To compute the _initial conditions_ of the above formula, we need to compute:
+
+- $G(1, k)$: the CJN with **one SC** and $k$ jobs, which includes **only one
+  state**, where _we have $k$ jobs at the one and only SC_, thus:
+  $$
+    G(1, k) = \sum_{\underline{n} \in \varepsilon} \prod_{i=1}^{1} f_i(n_i) =
+      f_1(k) = \rho_1^k
+  $$
+- $G(j, 0)$: the normalizing constant of a CJN with $j$ SCs and **no jobs**,
+  which includes again **only one state**, where _all the SCs are empty_, thus:
+  $$
+    G(j, 0) = \sum_{\underline{n} \in \varepsilon} \prod_{i=1}^{j} f_i(n_i) =
+      \prod_{i=1}^{j} \rho_i^0 = 1
+  $$
+
+Given the above initialization, we can run the algorithm with the help on a simple
+**table** with $K +1$ rows $(0$ to $K$ included$)$ and $M$ columns:
+
+<img class="" src="./images/qn/buzen-convolution-algorithm.png"
+      alt="Buzen's Convolution Algorithm"/>
+
+Once the first row and column have been initialized, we start filling the table
+from the **top-left corder**, going down for the whole column, and then move
+right (and so on...).
+
+In each cell, the only operation is to **multiply the value above** by the one **at
+the heading of the column**, and **add the result with the value on the left**.
+
+At the end, the required constant $G(M, K)$ will appear at the bottom-right
+corner.
+
+If the values start to get _numerically unstable_, we might want to
+**scale up/down** the solution we chose solving the routing
+equation.
+
+> [!TIP]
+> A good choice to maintain stability is to select an initial solution
+> such that $\rho_i \approx 1$.  
+> On Excel, we can just reference $\rho_i$ to some cell in which we put our initial
+> solution, avoiding the need to recompute all the values in the table.
+
+### 2.5.4. Performance Indexes
+
+Given $G(M, K)$ we can compute $p_{\underline{n}}$ for every vector
+$\underline{n} \in \varepsilon$.
+
+This means that we can _compute all the performance indexes_ of the CJN _very easily_,
+just by involving ratios of $G(i, j)$ for some indexes $i, j$.
+
+Let's start by computing the CDF $F_i(j) = P\Set{N_i \leq j}$ and PMF
+$p_i(j) = P\Set{N_i = j}$ of the number of jobs at $SC_i$.
+
+We can easily compute first $P\Set{N_i \geq j}$, by "setting apart" $j$ jobs
+at $SC_i$, and then repeating the same reasoning of Buzen's algorithm:
+
+$$
+\begin{align*}
+P\Set{N_i \geq j} &= \sum_{\substack{\underline{n} \in \varepsilon \\ n_i \ge j}}
+p_{\underline{n}} \\
+  &= \frac{1}{G(M, K)} \cdot
+\sum_{\substack{\underline{n} \in \varepsilon \\ n_i \ge j}}
+\prod_{h=1}^{M} p_h^{n_h} \\
+  &= \frac{1}{G(M, K)} \cdot
+\sum_{\substack{\underline{n} \in \varepsilon \\ n_i \ge j}} \left(
+\prod_{\substack{h=1 \\ h \ne i}}^{M} p_h^{n_h} \cdot p_i^{\hat{n_i} + j} \right)
+&& \hat{n_i} = n_i - j \ge 0 \\
+&= \frac{G(M, K - j)}{G(M, K)} \cdot p_i^j
+\end{align*}
+$$
+
+Both $G(M, K - j)$ and $G(M, K)$ can be computed with Buzen's algorithm,
+meaning that we can easily compute:
+
+$$
+\begin{align*}
+  F_i(j) &= P\Set{N_i \le j} =  1 - P\Set{N_i \ge j + 1} =
+1 - \frac{G(M, K - (j + 1))}{G(M, K)} \cdot p_i^{j + 1} \\
+  p_i(j) &= P\Set{N_i = j} = P\Set{N_i \ge j} - P\Set{N_i \ge j + 1} =
+  \frac{p_i^j}{G(M-K)} \cdot [G(M, K -j) - \rho_i \cdot G(M, K - (j + 1))]
+\end{align*}
+$$
+
+> [!NOTE]
+> If we define $G(M, x) = 0$ when $x < 0$, then we can also compute both CDF
+> and PMF with $j = K$.
+
+From $p_i(j)$ we can compute $E[N_i]$:
+
+$$
+\begin{align*}
+  E[N_i] &= \sum_{j = 1}^{K} j \cdot p_i(j) \\
+  &= \sum_{j = 1}^{K} j \cdot \frac{p_i^j}{G(M-K)} \cdot [G(M, K -j) - \rho_i
+\cdot G(M, K - (j + 1))] \\
+  &\vdots && \text{For full steps, see the official notes} \\
+  &= \frac{1}{G(M, K)} \cdot \left[\sum_{h=1}^{K} p_i^h \cdot G(M, K - h) \right]
+\end{align*}
+$$
+
+Similarly, we can compute **joint probabilities** for two or more SCs (e.g.,
+$P{N \geq j, N_l \geq m}$), by setting apart $j$ jobs at $SC_i$ and
+$m$ jobs at $SC_l$, and then repeating the same reasoning of Buzen's
+algorithm, obtaining the following result:
+
+$$
+  P\Set{N_i \ge j, N_l \ge m} = \frac{G(M, K - (j + m)}{G(M, K)} \cdot \rho_i^j
+\cdot \rho_l^m
+$$
+
+Likewise, we can compute the **utilization of one or more SCs** are busy:
+
+$$
+\begin{align*}
+  U_i &= P\Set{N_i \geq 1} = \rho_i \cdot \frac{G(M, K - 1)}{G(M, K)} \\
+  U_{i,l} &= P\Set{N_i \geq 1, N_l \geq 1} = \rho_i \cdot \rho_l \cdot
+\frac{G(M, K - 2)}{G(M, K)}
+\end{align*}
+$$
+
+The throughput of a busy $SC_i$ is equal to $\mu_i$, hence:
+
+$$
+\gamma_i = \mu_i \cdot U_i = \frac{G(M, K-1)}{G(M, K)} \cdot \mu_i \cdot \rho_i
+$$
+
+Last, but not least, the response time can be computed through Little's Law, as:
+
+$$
+E[R_i] = \frac{E[N_i]}{\gamma_i} = \frac{1}{e_i \cdot G(M, K - 1)} \cdot
+  \left[\sum_{h=1}^{K} p_i^h \cdot G(M, K - h) \right]
+$$
+
+### 2.5.5. Example: CJN with 5 SCs and 8 jobs
+
+> Consider a CJN with $M = 5$ idential SCs in a tandem, having $K = 8$
+> circulating jobs.
+>
+> Compute:
+>
+> 1. The _Mean Number of Jobs_ at each SC
+> 1. The _Mean Response Time_ and the _Mean Circuit Time_ for each SC
+> 1. The probability that **all SCs** are simultaneously busy
+
+<img class="" src="./images/qn/cjn-5-sc-8-jobs.png"
+      alt="CJN with 5 SCs and 8 jobs"/>
+
+The routing for this network is:
+
+$$
+\mathbf{\underline{\Pi}} = \begin{bmatrix}
+  0 & 1 & 0 & 0 & 0 \\
+  0 & 0 & 1 & 0 & 0 \\
+  0 & 0 & 0 & 1 & 0 \\
+  0 & 0 & 0 & 0 & 1 \\
+  1 & 0 & 0 & 0 & 0
+\end{bmatrix} \qquad \qquad
+\mathbf{\underline{e}} = \begin{bmatrix}
+  k \\
+  k \\
+  k \\
+  k \\
+  k
+\end{bmatrix}
+$$
+
+Thus, we may set $e_i = \mu$, which leads to having:
+
+$$
+\mathbf{\underline{\rho}} = \begin{bmatrix}
+  1 \\
+  1 \\
+  1 \\
+  1 \\
+  1
+\end{bmatrix}
+$$
+
+This means that the SS probabilities will be **uniform**:
+
+$$
+p_{\underline{n}} = \frac{1}{G(5, 8)} \cdot \prod_{i=1}^{M} 1^{n_i} =
+  \frac{1}{G(5, 8)}
+$$
+
+Moreover, in this particular case it is also easy to compute $G(5, 8)$ by its
+definition:
+
+$$
+G(M, K) = \sum_{\underline{n} \in \varepsilon} \prod_{i=1}^{M} 1^{n_i} =
+  \vert \varepsilon \vert = \binom{K + M - 1}{M - 1} = \binom{12}{4} = 495
+$$
+
+However, we still run Buzen's algorithm, both as a _cross-check_ and because _we
+need intermediate values_ to compute the performance indexes
+
+<img class="30" src="./images/qn/buzen-convolution-algorithm-5-sc-8-jobs.png"
+      alt="Buzen's Convolution Algorithm for CJN with 5 SCs and 8 jobs"/>
+
+Now, we can compute the _Mean Number of Jobs_ at each SC:
+
+$$
+\begin{align*}
+E[N_i] &= \frac{1}{G(M, K)} \cdot \left[\sum_{h=1}^{K} p_i^h \cdot G(M, K - h)
+\right] \\
+  &= \frac{1}{G(M, K)} \cdot \left[\sum_{h=1}^{K} G(M, K - h) \right] \\
+  &\vdots \\
+  &= \frac{8}{5}
+\end{align*}
+$$
+
+> [!NOTE]
+> This result could have been obtained by symmetry: since all the SCs are identical,
+> the _Mean Number of Jobs_ at each SC **must be the same** and its sum must be
+> equal to the total number of jobs in the network, i.e. $K = 8$.
+
+The utilization of each SC is:
+
+$$
+U_i = P\Set{N_i \geq 1} = \rho_i \cdot \frac{G(M, K-1)}{G(M, K)} =
+  \frac{330}{495} = \frac{2}{3}
+$$
+
+Thus, the throughput of each SC is:
+
+$$
+\gamma_i = \mu_i \cdot U_i = \frac{2}{3} \cdot \mu
+$$
+
+Meaning that the _Mean Response Time_ at each SC is:
+
+$$
+E[R_i] = \frac{E[N_i]}{\gamma_i} = \frac{8/5}{2/3 \cdot \mu}
+= \frac{12}{5 \cdot \mu} = \frac{12}{5} \cdot E[t_s]
+$$
+
+Thus, the _Mean Circuit Time_ is:
+
+$$
+E[\text{circuit time}] = M \cdot E[R_i] = 5 \cdot \frac{12}{5} \cdot E[t_s] =
+12 \cdot E[t_s]
+$$
+
+This result has an intuitive explanation: each job has to be served **$M$
+times** in a full circuit.
+While traveling along the circuit it will find ahead of itself **other $K - 1$ jobs**.
+
+Therefore, the average cycle time should be $M + K - 1 = 8 + 5 - 1 = 12$
+
+Lastly, the probability that all the SCs are simultaneously busy is:
+
+$$
+\frac{G(M, K - M)}{G(M, K)} \cdot \prod_{i=1}^{M} \rho_i =
+  \frac{G(5, 3)}{G(5, 8)} \cdot 1^5 = \frac{35}{495} = \frac{7}{99}
 $$
