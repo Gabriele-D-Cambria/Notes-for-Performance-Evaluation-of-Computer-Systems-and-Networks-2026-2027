@@ -81,6 +81,7 @@ Requirements for the course are:
 1. [Queuing Theory - MMC and MM1K Systems](./Queuing%20Theory%20-%20MMC%20and%20MM1K%20Systems)
 1. [Queuing Theory - Finite Population and Bulk Arrival Systems](./Queuing%20Theory%20-%20Finite%20Population%20and%20Bulk%20Arrival%20Systems)
 1. [Queuing Networks](./Queuing%20Networks)
+1. [Processor-Sharing Queueing Systems](./Processor-Sharing%20Queueing%20Systems)
 
 ### Simulations (Nardini)
 

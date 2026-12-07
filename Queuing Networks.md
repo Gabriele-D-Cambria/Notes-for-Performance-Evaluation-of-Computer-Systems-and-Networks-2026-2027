@@ -20,7 +20,13 @@ title: Queuing Networks
     - [2.5.3. Buzen's Convolution Algorithm](#253-buzens-convolution-algorithm)
     - [2.5.4. Performance Indexes](#254-performance-indexes)
     - [2.5.5. Example: CJN with 5 SCs and 8 jobs](#255-example-cjn-with-5-scs-and-8-jobs)
-    <!--toc:end-->
+  - [2.6. Classed Queueing Networks](#26-classed-queueing-networks)
+    - [2.6.1. Isolation](#261-isolation)
+    - [2.6.2. Classed MM1](#262-classed-mm1)
+    - [2.6.3. Classed OJNs](#263-classed-ojns)
+    - [2.6.4. Exercise: Response times in a routed network](#264-exercise-response-times-in-a-routed-network)
+  - [2.7. Closing Remarks on Queueing Networks](#27-closing-remarks-on-queueing-networks)
+  <!--toc:end-->
 
 # 2. Queuing Networks
 
@@ -1204,3 +1210,267 @@ $$
 \frac{G(M, K - M)}{G(M, K)} \cdot \prod_{i=1}^{M} \rho_i =
   \frac{G(5, 3)}{G(5, 8)} \cdot 1^5 = \frac{35}{495} = \frac{7}{99}
 $$
+
+## 2.6. Classed Queueing Networks
+
+The fact that OJN and CJN have **probabilistic routing** is somewhat unpleasant.
+
+Quite often, systems that we would like to model have _flows and routes_ rather
+that _probabilistic routing_.
+
+This kind of QNs offer service to **several classes of jobs**, with each route
+depending **on a different class**.
+
+For example, we could have a _computer network_ composed of several flows which
+traverse a number of routers. In this case, each flow will have its own
+**fixed** route, potentially different from the others.
+
+The same model can be also used to represent a _manufacturing system_ with
+several products, each of which has its own assembly line.
+
+In this case, we would model product lines as **classes of jobs**, assembly
+points as **service centers** and the consequence of assembly points to be
+visited as a **fixed per-class route**.
+
+<figure class="">
+<img class="100" src="./images/qn/classed-queueing-network.png"
+      alt="Classed Queueing Network Example"/>
+<figcaption>
+
+We have two flows: the first $R_1$ traverses $SC_1 \to SC_2 \to SC_3$, while the
+second $R_2$ traverses $SC_3 \to SC_2 \to SC_4 \to SC_5$.
+
+</figcaption>
+</figure>
+
+In this case, there is _no probabilistic routing_, meaning that **all jobs**
+belonging to flow 1 will follow $R_1$, and all packets belonging to flow 2 will
+follow $R_2$.
+
+In this case _Jackson's hypothesis_ of Markovian routing **does not hold anymore**.
+
+Instead, if we assume that **routing probabilities depend on the class of a job**,
+we can just assign different classes to each flow, and write down one routing
+matrix for each class.
+
+In the case of the image above:
+
+$$
+\mathbf{\underline{\Pi}_1} = \begin{bmatrix}
+  0 & 1 & 0 & 0 & 0 \\
+  0 & 0 & 1 & 0 & 0 \\
+  0 & 0 & 0 & 0 & 0 \\
+  0 & 0 & 0 & 0 & 0 \\
+  0 & 0 & 0 & 0 & 0 \\
+\end{bmatrix} \qquad \qquad
+\mathbf{\underline{\Pi}_2} = \begin{bmatrix}
+  0 & 0 & 0 & 0 & 0 \\
+  0 & 0 & 0 & 1 & 0 \\
+  0 & 1 & 0 & 0 & 0 \\
+  0 & 0 & 0 & 0 & 1 \\
+  0 & 0 & 0 & 0 & 0 \\
+\end{bmatrix}
+$$
+
+### 2.6.1. Isolation
+
+The problem is now to understand how to express the state of a SC given that
+not only we have the number of jobs in the systems, but also that jobs belong
+to different classes.
+
+For this reason, we need a _new notation_ to describe a state:
+
+$$
+S = \left(c^{(1)}, c^{(2)}, \ldots, c^{(n)}\right)
+$$
+
+Meaning that job 1 is of class $c^{(1)}$, job 2 is of class $c^{(2)}$, and so on.
+
+This implies that this next section will be notationally heavy, although conceptually
+simple.
+
+> [!NOTE]
+> All the following result are given without proof.  
+> If you need one, consult any QT book.
+
+### 2.6.2. Classed MM1
+
+> Take an **M/M/1** SC with $c$ classes $1, 2, \ldots, c$.
+>
+> Assume that the arrival process of each class $j$ are _independent_, and call
+> $lambda^{(j)}$ their arrival rate.
+>
+> Let $\lambda = \sum_{j=1}^{c} \lambda^{(j)}$ be the total arrival rate, and
+> $\rho = \frac{\lambda}{\mu}$ the total utilization.
+>
+> Then, if $\rho < 1$, we have:
+>
+> $$
+> p_s = \frac{1}{\mu^n} \cdot \prod_{j=1}^{c} \lambda^{\left(n^{(j)}\right)}
+> \cdot (1 - \rho)
+> $$
+
+In other words, to obtain the SS probability of a state $S$, we have to **multiply
+the arrival rates** of the class that each job belongs to.
+Everything else is unchanged with respect to the formula for an
+un-classed M/M/1.
+
+Note that:
+
+1. If we have only one class, the above formula collapses to the classical
+   M/M/1’s, meaning it only depends on the overall number of jobs
+1. In a classed system, the probability **is the same for any two states with the
+   same number of jobs per class, arranged in a different order**, since the product
+   at the numerator is commutative.  
+   Therefore, it depends only on the number of jobs of each class and not on their
+   position in the queue.
+
+This second property allow us to find a useful corollary:
+
+> The probability that a classed M/M/1 SC has $n$ jobs overall is:
+>
+> $$
+> P\Set{n \text{ jobs at } SC} = \rho^{n} \cdot (1 - \rho)
+> $$
+
+### 2.6.3. Classed OJNs
+
+> In a classed OJN of M/M/1 SCs, as long as $\rho_i < 1$ $1 \le 1 \le M$,
+> steady-state probabilities admit a product form:
+>
+> $$
+> p_{\Set{S_1, S_2, \ldots, S_M}} = \prod_{i=1}^{M} p_{\Set{S_i}}
+> $$
+>
+> Where $p_{S_i}$ are those of the previous theorem.
+
+However, we do not know the arrival rates $\lambda_i$ at each SC, since they
+depend on the routing probabilities and the arrival rates of each class.
+
+Hence, we have a second part of this theorem:
+
+> In order to compute $\lambda_i = \displaystyle\sum_{j=1}^c \lambda_i^{(j)}$, the
+> arrival rate $\lambda_i^{(j)}$ of class $j$ jobs at $SC_i$ must be determined
+> by solving $c$ \_times the per-class versions of arrival-rate equations:
+>
+> $$
+> \mathbf{\underline{\lambda}}^{(j)} = \mathbf{\underline{Pi}}^{(j)T} \cdot \mathbf{\underline{\lambda}}^{(j)}
+> $$
+
+Which once again produces a corollary for the number of jobs:
+
+> The probability of finding $\underline{n} = \left(n_1, n_2, \ldots, n_M\right)$
+> jobs at the $M$ SCs of whichever class, has a product form:
+>
+> $$
+> p_{\underline{n}} = \prod_{i=1}^{M} P\Set{n_i \text{ jobs at } SC_i} =
+>   \prod_{i=1}^{M} \rho_i^{n_i} \cdot (1 - \rho_i)
+> $$
+
+This means that the only added complication when dealing with _classed OJNs_ is
+that we have to compute the arrival rates **for each class individually**, and
+then **aggregate them** into per-SC arrival rates.
+
+All things considered, the analysis of _classed QNs_ is not conceptually more
+difficult, but just requires a few more computations.
+
+### 2.6.4. Exercise: Response times in a routed network
+
+<img class="" src="./images/qn/classed-queueing-network-exercise.png"
+      alt="Classed Queueing Network Exercise"/>
+
+Let's take into consideration once again the exercise before:
+
+- Flow 1 traverses $SC_1 \to SC_2 \to SC_3$, call it route $R_1$.
+- Flow 2 traverses $SC_3 \to SC_2 \to SC_4 \to SC_5$, call it route $R_2$.
+
+Our goal is to compute the **average end-to-end delay** for packets of each flow.
+
+Calling $\gamma^{(i)}$ the arrival rate of each flow, we can immediately obtain
+its values at each SC through visual inspection:
+
+- Flow 1: $\lambda_1^{(1)} = \lambda_2^{(1)} = \lambda_3^{(1)} = \gamma^{(1)}$
+  and $\lambda_4^{(1)} = \lambda_5^{(1)} = 0$
+- Flow 2: $\lambda_3^{(2)} = \lambda_2^{(2)} = \lambda_4^{(2)} = \lambda_5^{(2)}
+  = \gamma^{(2)}$ and $\lambda_1^{(2)} = 0$
+
+Thus, we can compute the per-SC arrival rate values:
+
+$$
+\begin{align*}
+  \lambda_1&=\lambda_1^{(1)}+\lambda_1^{(2)}=\gamma^{(1)}+0=\gamma^{(1)}\\
+  \lambda_2&=\lambda_2^{(1)}+\lambda_2^{(2)}=\gamma^{(1)}+\gamma^{(2)}\\
+  \lambda_3&=\lambda_3^{(1)}+\lambda_3^{(2)}=\gamma^{(1)}+\gamma^{(2)}\\
+  \lambda_4&=\lambda_4^{(1)}+\lambda_4^{(2)}=0+\gamma^{(2)}=\gamma^{(2)}\\
+  \lambda_5&=\lambda_5^{(1)}+\lambda_5^{(2)}=0+\gamma^{(2)}=\gamma^{(2)}
+\end{align*}
+$$
+
+Assuming that $\lambda_i < \mu_i$ $\forall i$, the _mean number of jobs at each
+SC_ is **finite**, hence the _Mean Response Time_ at each SC can be computed
+with Little's Law:
+
+$$
+E[R_i] = \frac{\rho_i}{1 - \rho_1} \cdot \frac{1}{\lambda_i} =
+  \frac{1}{\mu_i - \lambda_i}
+$$
+
+Therefore, we get:
+
+$$
+\begin{align*}
+  E[R] &= \frac{1}{\mu_1 - \gamma^{(1)}} + \frac{1}{\mu_2 - (\gamma^{(1)} + \gamma^{(2)})}
+  \frac{1}{\mu_3 - (\gamma^{(1)} + \gamma^{(2)})} && \text{Flow 1} \\
+  E[R] &= \frac{1}{\mu_3 - (\gamma^{(1)} + \gamma^{(2)})} + \frac{1}{\mu_2 -
+(\gamma^{(1)} + \gamma^{(2)})} + \frac{1}{\mu_4 - \gamma^{(2)}} +
+\frac{1}{\mu_5 - \gamma^{(2)}} && \text{Flow 2}
+\end{align*}
+$$
+
+> [!WARNING]
+> We cannot obtain the same result modeling the above network as an OJN,
+> since we would need to choose probabilities (namely $\pi_{2,4}$ and $\pi_{2,3}$)
+> arbitrarily.  
+> The probability that a packet leaving $SC_2$ is routed to $SC_3$ or $SC_4$ is
+> **not probabilistic**, but it depends on its belonging to flow 1 or flow 2.
+>
+> Therefore, routing would **not be state-independent**, and we would not be able
+> to use _Jackson's Theorem_.
+
+## 2.7. Closing Remarks on Queueing Networks
+
+All the QNs we have discussed so far have **service centers with FCFS queueing**.
+
+In order to analyze FCFS QNs, we **require that _service times are exponential_**,
+otherwise we simply cannot perform the analysis, since without exponential service
+times there is no product form.
+
+In practice, FCFS queueing is typical of:
+
+- **Computer networks**: where jobs are packets and they are transmitted atomically
+- **Human systems**: where jobs are in fact human beings, and they are served
+  atomically too.
+
+FCFS QNs (especially classed ones) are good models for the above systems.  
+In a computer network, servers model the links between routers.
+If packets have **constant size**, the _exponential service time hypothesis
+does not hold_, yet the results we obtain through Markovian analysis
+(e.g., $E[R]$) can still be useful as **upper bounds** of those we would compute
+in the real systems.
+
+Therefore, QT may give us interesting results _even when its hypotheses are not
+met_.
+
+Even **class-dependent routing** is a nice modeling tool, since it allows us to
+model per-flow network routing.
+
+The assumption that the service time depends on the server, and not on the class,
+is somewhat limiting. We would like to have **class-dependent service times**, but
+unfortunately these models do not allow it.
+
+> [!NOTE]
+> We have dealt with **open classed QNs** only, however the product form extends
+> to **closed classed QNs**, and to **mixed classed QNs** (i.e., those that are
+> open with respect to one class and closed with respect to another).
+>
+> These generalizations can be found on most QT books.
