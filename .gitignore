@@ -3,3 +3,5 @@ appunti/*
 stilePersonalizzato.css
 *.pdf
 */*.dio
+!exams/*
+exams/*.xopp
