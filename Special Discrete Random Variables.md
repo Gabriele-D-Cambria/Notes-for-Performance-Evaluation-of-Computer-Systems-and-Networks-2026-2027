@@ -140,7 +140,7 @@ $$
 Therefore, the parameter $\lambda$ is the **mean value** of the Poissonian RV.
 
 Now, for the **variance** we can just apply the formula
-$\operatorname*{Var}(X) = E[X^2] - \mu^2 = E[X^2] - \lambda^2$.
+$\operatorname{Var}(X) = E[X^2] - \mu^2 = E[X^2] - \lambda^2$.
 Let's compute $E[X^2]$:
 
 $$
@@ -160,7 +160,7 @@ $$
 \end{align*}
 $$
 
-Therefore, the **variance** is: $\operatorname*{Var}(X) = E[X^2] - \lambda^2 = \lambda$.
+Therefore, the **variance** is: $\operatorname{Var}(X) = E[X^2] - \lambda^2 = \lambda$.
 
 Hence, both the **mean** and **variance** of a Poissonian RV are equal to $\lambda$.
 
@@ -227,10 +227,10 @@ which is a Poisson PMF.
 
 An important property of Poissonian RVs is the following:
 
-> Take two independent Poissonian RVs $X_1 \sim
-> \operatorname*{poisson}(\lambda_1)$ and $X_2 \sim
-> \operatorname*{poisson}(\lambda_2)$. Then, the sum $X = X_1 + X_2$ is also a
-> Poissonian RV with parameter $\lambda = \lambda_1 + \lambda_2$.
+> Take two independent Poissonian RVs
+> $X_1 \sim \operatorname{poisson}(\lambda_1)$ and
+> $X_2 \sim \operatorname{poisson}(\lambda_2)$. Then, the sum $X = X_1 + X_2$
+> is also a Poissonian RV with parameter $\lambda = \lambda_1 + \lambda_2$.
 
 The proof is as follows:
 
@@ -410,11 +410,11 @@ $$
 \end{align*}
 $$
 
-This means that we can compute the \*Variance\*\*:
+This means that we can compute the **Variance**:
 
 $$
 \begin{align*}
-  \operatorname*{Var}(X) &= E[X^2] - E[X]^2 \\
+  \operatorname{Var}(X) &= E[X^2] - E[X]^2 \\
   &= E[X^2] - E[X] + E[X] - E[X]^2 \\
   &= E[X(X-1)] + E[X] - E[X]^2 \\
   &= G''(1) + G'(1) - G'(1)^2

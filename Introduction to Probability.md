@@ -467,7 +467,7 @@ the happening of $F$ has changed the sample space, which is now $S =
 If we plot Venn diagrams of the events $E$ and $F$, we can see that the event
 we are now studying is $E \cap F$.
 
-<img class="" src="./images/probability/conditional-probability.png">
+<img class="40" src="./images/probability/conditional-probability.png">
 
 We can define the conditional probability as:
 
@@ -717,12 +717,12 @@ Therefore we have $6$ outcomes in our event, the result is $P = \frac{6}{32} = \
 
 > Mario Rossi has a bunch of $n$ keys, one of which opens the door.
 >
-> Its workflow is:
-> i) Choosing a key at random
+> Its workflow is:  
+> i) Choosing a key at random  
 > ii) Discarding it if it's the wrong one
 >
-> What is the probability that:
-> a) He opens the door on the $k$-th attempt
+> What is the probability that:  
+> a) He opens the door on the $k$-th attempt  
 > b) He opens the door _within_ $k$ attempts
 
 The outcome is a sequence of keys, extracted by the permutation of the $n$ keys.
@@ -801,8 +801,8 @@ the current flows between $A$ and $B$ id at least one of the switches is open
 (i.e. the sub-system is working).
 
 Assuming that each switch has a probability $p_i$ that it's closed, and are independent,
-the probability that the current flows (i.e. at least one works) is the complementary of that
-none of the switches work, thus:
+the probability that the current flows (i.e. at least one works) is the
+complementary of that none of the switches work, thus:
 
 $$
 \begin{align*}
@@ -814,7 +814,7 @@ $$
 
 </div>
 <div class="">
-<img class="80" src="./images/probability/parallel-switches.png">
+<img class="60" src="./images/probability/parallel-switches.png">
 </div>
 </div>
 

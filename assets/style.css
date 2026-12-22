@@ -77,9 +77,10 @@ blockquote.callout-caution .callout-title {
   color: var(--callout-caution);
 }
 
-div[class*="language"] {
+div[class*="language"],
+pre[class*="language"] {
   border-radius: 5px;
-  padding: 1%;
+  padding: 1% !important;
   width: 90%;
   margin: 0em auto;
   display: block;

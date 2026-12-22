@@ -417,10 +417,10 @@ $$
 
 We call this $Z \sim \mathcal{N}(0,1)$ the **Standard Normal Distribution**.
 
-We can just compute numerically a fine-grained set of values for $\Phi(\frac{a-\mu}{b})$
+We can just compute numerically a fine-grained set of values for $\Phi\left(\frac{a-\mu}{b}\right)$
 and store them in a table, which is what is done in practice.
 
-Moreover, the funcion $\Phi(z)$:
+Moreover, the function $\Phi(z)$:
 
 - $\Phi(0) = \frac{1}{2}$
 - $\Phi(-z) = P\Set{Z \le -a} = P\Set{Z \ge a} = 1 - \Phi(z)$
@@ -429,7 +429,7 @@ Hence, we only need to tabulate the values for **positive values of $z$**.
 
 ### 2.4.1. SD Characteristics
 
-<img class="" src="./images/special-rv/std-dev-char.png"
+<img class="30" src="./images/special-rv/std-dev-char.png"
   alt="Standard Deviation">
 
 The interesting thing about the normal distribution is that it **declines very steeply**.
@@ -442,8 +442,8 @@ This means we can **limit to calculate probabilities** in the interval $(0, 5]$.
 This is supported by looking at a _log-log plot_ of the **right tail** of the standard
 normal.
 
-<figure class="">
-<img class="100" src="./images/special-rv/std-dev-log-log.png"
+<figure class="75">
+<img class="50" src="./images/special-rv/std-dev-log-log.png"
     alt="Standard Deviation Log-Log">
 <figcaption>
 
@@ -481,17 +481,17 @@ From this we can calculate:
 
 $$
 \begin{matrix}
-\begin{align*}
+\begin{aligned}
   P\Set{0 \vert 1} &= P\Set{2 + R < 0.5} \\
   &= P\Set{R < -1.5} \\
   &= P\Set{R > 1.5} \\
   &= 1 - \Phi(1.5) \approx 0.0668
-\end{align*} & &
-\begin{align*}
+\end{aligned} & &
+\begin{aligned}
   P\Set{1 \vert 0} &= P\Set{-2 + R > 0.5} \\
   &= P\Set{R > 2.5} \\
   &= 1 - \Phi(2.5) \approx 0.0062
-\end{align*}
+\end{aligned}
 \end{matrix}
 $$
 
@@ -511,7 +511,7 @@ $$
 As for the probability, we have:
 
 $$
-P\Set{W > 120} = P\Set{3\frac{V^2} > 120} = P\Set{V > 2\sqrt{10}} +
+P\Set{W > 120} = P\Set{3V^2 > 120} = P\Set{V > 2\sqrt{10}} +
   P\Set{V < -2\sqrt{10}}
 $$
 
@@ -553,7 +553,7 @@ The larger $n$ is, the more similar to a normal distribution the sum becomes,
 Moreover, if the distribution are "tame" enough, the sum converges to a normal
 RV **for small values** of $n$.
 
-<img class="" src="./images/special-rv/clt-example.png"
+<img class="30" src="./images/special-rv/clt-example.png"
   alt="Central Limit Theorem Example">
 
 An alternative way to state the CLT is the following:

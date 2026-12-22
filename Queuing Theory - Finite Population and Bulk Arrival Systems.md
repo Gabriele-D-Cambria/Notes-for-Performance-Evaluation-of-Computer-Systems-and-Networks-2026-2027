@@ -510,11 +510,11 @@ know that the **exponential's CoV is 1**.
 This means that the mean number of jobs in the system will also depend
 on "how variable" service times are.
 
-<img class="" src="./images/qt/mg1-cov.png"
+<img class="30" src="./images/qt/mg1-cov.png"
   alt="M/G/1 CoV">
 
 If the service is **deterministic** (which we call an **M/D/1 system**), then it
-will be $\operatorname*{Var}(t_S) = \operatorname*{CoV}(t_S) = 0$,
+will be $$\operatorname*{Var}(t_S) = \operatorname*{CoV}(t_S) = 0$$,
 and we will have the smallest possible average number of jobs in a system.
 
 PK’s formula shows that the **variability** of the service time

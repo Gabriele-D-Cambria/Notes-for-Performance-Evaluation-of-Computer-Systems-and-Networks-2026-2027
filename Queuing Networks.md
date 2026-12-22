@@ -236,15 +236,15 @@ Now, we can compute the Laplace transform of $F_A(t)$ and $F_B(t)$:
 
 $$
 \begin{CD}
-\begin{align*}
+\begin{aligned}
   F_A(t) &= 1 - e^{-\lambda \cdot t} \\
   F_B(t) &= 1 - e^{-\mu \cdot t}
-\end{align*}
+\end{aligned}
 @>>>
-\begin{align*}
+\begin{aligned}
   L_A(s) &= \frac{\lambda}{\lambda + s} \\
   L_B(s) &= \frac{\mu}{\mu + s}
-\end{align*}
+\end{aligned}
 \end{CD}
 $$
 
@@ -730,7 +730,7 @@ $$
 Hence, it admits:
 
 - No solution (except the null one), if the routing matrix
-  $\mathbf{\underbar{I}} - \mathbf{\underline{\Pi}}^T$ has full rank
+  $\mathbf{\underline{I}} - \mathbf{\underline{\Pi}}^T$ has full rank
 - Infinite solutions otherwise.
 
 Luckily, we are in the second case, since $\pi_{i,0} = 0$ and

@@ -325,7 +325,8 @@ We still need to compute calculations, using UPM:
 
 $$
 \begin{align*}
-  p(1)  &= \frac{\text{\# outcomes with a female in position 1}}{\text{\# total outcomes}}  \\
+  p(1)  &= \frac{\#\text{outcomes with a female in position 1}}
+{\#\text{total outcomes}}  \\
         &= \frac{5\cdot 9!}{10!}  \\
         &= \frac{5}{10} =\frac{1}{2}
 \end{align*}
@@ -335,9 +336,8 @@ In the same way we can compute $p(2)$ supposing we have the sequence `MFXX...X`:
 
 $$
 \begin{align*}
-  p(1) &=\frac{\text{\# outcomes with a male in position 1}\cdot
- \text{\# outcomes with a female in position 2}}{\text{\# total
-outcomes}}\\
+  p(1) &=\frac{\#\text{outcomes with a male in position 1}\cdot
+\#\text{outcomes with a female in position 2}}{\#\text{total outcomes}}\\
   &=\frac{5\cdot 5\cdot 8!}{10!}\\
   &=\frac{25}{10\cdot 9} =\frac{5}{18}
 \end{align*}
@@ -358,7 +358,7 @@ $$
 
 ### 2.5.3. Example: Heads and Tails
 
-> Let $X$ be the difference $\text{\# heads} -\text{\# tails}$ when you flip a coin
+> Let $X$ be the difference $\#\text{heads} -\#\text{tails}$ when you flip a coin
 > $n$ times, in independent conditions.
 >
 > 1. Support of $X$ (values of $X$)
@@ -775,7 +775,7 @@ $$
 
 </div>
 <div class="">
-<img class="80" src="./images/random-var/example-iid-1.png"
+<img class="" src="./images/random-var/example-iid-1.png"
       alt="CDF of the example">
 </div>
 </div>

@@ -458,37 +458,37 @@ official notes: _Notes of Data Analysis_, pag. 54).
 What we obtain is that:
 
 <div class="grid3">
-  <div class="top">
-    <p class="subt">Normal Variable Check</p>
-    <figure class="100">
-      <img class="90" src="./images/model-fitting/rpc-qq-plot.png"
-        alt="RPC QQ-plot" />
-      <figcaption>
-        The <em>QQ-plot</em> doesn't seem to be linear at all.
-      </figcaption>
-    </figure>
-  </div>
-  <div class="top">
-    <p class="subt">IID Check</p>
-    <figure class="100">
-      <img class="90" src="./images/model-fitting/rpc-observation-iid.png"
-        alt="RPC Observation on IID" />
-    <figcaption>
-      The residuals seem to be growing in magnitude with the number of experiments
-    </figcaption>
-    </figure>
-  </div>
-  <div class="top">
-    <p class="subt">Standard Deviation Check</p>
-    <figure class="100">
-      <img class="90" src="./images/model-fitting/rpc-homoskedasticity.png"
-        alt="RPC Homoskedasticity" />
-    <figcaption>
-      The residuals seem to be growing in magnitude with the predicted response.<br>
-      They do not seem to have <strong>constant standard deviation</strong>.
-    </figcaption>
-    </figure>
-  </div>
+<div class="top">
+<p class="subt">Normal Variable Check</p>
+<figure class="100">
+<img class="90" src="./images/model-fitting/rpc-qq-plot.png"
+      alt="RPC QQ-plot" />
+<figcaption>
+The <em>QQ-plot</em> doesn't seem to be linear at all.
+</figcaption>
+</figure>
+</div>
+<div class="top">
+<p class="subt">IID Check</p>
+<figure class="100">
+<img class="90" src="./images/model-fitting/rpc-observation-iid.png"
+alt="RPC Observation on IID" />
+<figcaption>
+The residuals seem to be growing in magnitude with the number of experiments
+</figcaption>
+</figure>
+</div>
+<div class="top">
+<p class="subt">Standard Deviation Check</p>
+<figure class="100">
+<img class="90" src="./images/model-fitting/rpc-homoskedasticity.png"
+alt="RPC Homoskedasticity" />
+<figcaption>
+The residuals seem to be growing in magnitude with the predicted response.<br>
+They do not seem to have <strong>constant standard deviation</strong>.
+</figcaption>
+</figure>
+</div>
 </div>
 
 ---
