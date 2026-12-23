@@ -91,8 +91,10 @@ Since events are sets, we can use _Set Algebra_ to manipulate them:
 These three algebraic relations are related by _De Morgan's Law_:
 
 $$
-(A \cup B)^C = A^C \cap B^C \\
-(A \cup B)^C = A^C \cup B^C \\
+\begin{align*}
+(A \cup B)^C &= A^C \cap B^C \\
+(A \cup B)^C &= A^C \cup B^C
+\end{align*}
 $$
 
 <div class="grid2">
@@ -194,11 +196,11 @@ In many cases, the sample space of a random experiment has a **finite
 cardinality** $(N = \vert S\vert)$.
 Furthermore, the sample includes **equally likely outcomes**, like the throw of
 fair dice or a fair coin.
-From the axioms, we can derive that the probability of the occurance of an
-event is exactly $p = \frac{1}{N}$
+From the axioms, we can derive that the probability of an event happening
+is exactly $p = \frac{1}{N}$
 
-In these case, we are in a **Uniform Probability Model** (`UPM`).
-In this case, the probability of an event $E$:
+In these cases, we are in a **Uniform Probability Model** (`UPM`), resulting in
+the probability of an event $E$ being:
 
 $$
 P(E) = \frac{\vert E\vert}{\vert S\vert}
@@ -320,9 +322,9 @@ Some useful properties of the binomial coefficient are:
 
 > A group of 5 boys and 10 girls are lined up at random order.
 >
-> Calculate:
-> a) The probability that the 4th person is a boy.
-> b) The probability that the 12th person is a boy.
+> Calculate:  
+> a) The probability that the 4th person is a boy.  
+> b) The probability that the 12th person is a boy.  
 > c) The probability that Adam (a boy) is in 3rd position.
 
 What we can say for sure is that, since the ordering is random, the
@@ -340,7 +342,7 @@ For the a) question our composite experiment is composed of two sub-experiments:
 Thus, the probability of the event is:
 
 $$
-  P(a) \frac{5 \cdot 14!}{15!} = \frac{5}{15} = \frac{\text{\#boys}}{\text{\#people}}
+  P(a) = \frac{5 \cdot 14!}{15!} = \frac{5}{15} = \frac{\#\text{boys}}{\#\text{people}}
 $$
 
 The answer to question c) is similar, but we need to consider that Adam is a
@@ -357,9 +359,9 @@ $$
 > We have $n$ persons and we want to form a line with $k \le n$ of them at
 > chosen random.
 >
-> Calculate the probability that:
-> a) Adam is in the 1st position
-> b) One person is in one position $j \le k$
+> Calculate the probability that:  
+> a) Adam is in the 1st position  
+> b) One person is in one position $j \le k$  
 > c) One person is IN the line
 
 Since we are in a uniform probability model, we can calculate the probability
@@ -657,9 +659,9 @@ depend on the outcome of the previous trials.
 
 > A coin is flipped five times, in independent conditions.
 >
-> Compute:
-> a) The first three flips yield the same outcome
-> b) Either the first three, or the last three, yield the same outcome
+> Compute:  
+> a) The first three flips yield the same outcome  
+> b) Either the first three, or the last three, yield the same outcome  
 > c) There are al least two heads in the first three flips, and two tails in
 > the last three flips.
 
@@ -740,12 +742,12 @@ We can make a variation on the subject:
 > Mario Rossi, **who is drunk**, has a bunch of $n$ keys, one of which opens
 > the door.
 >
-> Its workflow is:
-> i) Choosing a key at random
+> Its workflow is:  
+> i) Choosing a key at random  
 > ii) If it's the wrong one, **he puts it back**
 >
-> What is the probability that:
-> a2) He opens the door on the $k$-th attempt
+> What is the probability that:  
+> a2) He opens the door on the $k$-th attempt  
 > b2) He opens the door _within_ $k$ attempts
 
 In this new set, we have repeated trials of independent events, since the keys
@@ -807,8 +809,8 @@ complementary of that none of the switches work, thus:
 $$
 \begin{align*}
   P(p) &= 1 - P(p) \\
-    &= 1 - P\left(\prod_{i=1}^n{A_i^C}\right) \\
-    &= 1 - P\left(\prod_{i=1}^n{1 - p_i}\right) \\
+    &= 1 - \left(\prod_{i=1}^n{A_i^C}\right) \\
+    &= 1 - \left(\prod_{i=1}^n{1 - p_i}\right) \\
 \end{align*}
 $$
 
@@ -826,9 +828,9 @@ $$
 
 <img class="" src="./images/probability/example-parallel.png">
 
-For the system on the right, for the current to flow $A \to B$, it means that
-it has to flow at least past the parallel switches, and then through the
-series switches:
+For the system on the left, for the current to flow $A \to B$, it means that
+it has to flow at least past the parallel switches (we call he reconnection
+point $C$), and then through the series switches:
 
 $$
 \begin{align*}
